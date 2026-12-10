@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap');
+
+@layer base {
+  :root {
+    --page: 36 33% 94%;
+    --page-alt: 34 28% 90%;
+    --parchment: 30 26% 85%;
+    --warm: 36 50% 98%;
+
+    --background: 36 33% 94%;
+    --foreground: 30 12% 11%;
+
+    --card: 36 50% 98%;
+    --card-foreground: 30 12% 11%;
+
+    --popover: 36 50% 98%;
+    --popover-foreground: 30 12% 11%;
+
+    --primary: 39 52% 47%;
+    --primary-foreground: 36 50% 98%;
+
+    --secondary: 34 28% 90%;
+    --secondary-foreground: 30 12% 11%;
+
+    --muted: 34 28% 90%;
+    --muted-foreground: 25 5% 40%;
+
+    --accent: 39 52% 47%;
+    --accent-foreground: 36 50% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 12% 11% / 0.1;
+    --border-md: 30 12% 11% / 0.16;
+    --input: 30 12% 11% / 0.1;
+    --ring: 39 52% 47%;
+
+    --radius: 0rem;
+
+    --ink: 30 12% 11%;
+    --ink-mid: 24 10% 16%;
+    --stone: 20 4% 40%;
+    --dust: 15 3% 59%;
+    --gold: 39 52% 47%;
+    --gold-lt: 39 48% 55%;
+    --gold-pale: 46 69% 76%;
+
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Jost', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    overflow-x: hidden;
+    @apply bg-background text-foreground;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 200;
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: hsl(var(--gold));
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: hsl(var(--gold));
+    opacity: 0.55;
+  }
+  .eyebrow-center {
+    justify-content: center;
+  }
+  .eyebrow-center::before {
+    display: none;
+  }
+  .eyebrow-center::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: hsl(var(--gold));
+    opacity: 0.55;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: hsl(var(--gold));
+    opacity: 0.4;
+    margin: 28px 0;
+  }
+  .divider-center {
+    margin: 28px auto;
+  }
+
+  .btn-lux {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 15px 38px;
+    transition: all 0.4s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-lux-gold {
+    background: hsl(var(--gold));
+    color: hsl(var(--warm));
+  }
+  .btn-lux-gold:hover {
+    background: hsl(var(--gold-lt));
+  }
+  .btn-lux-ink {
+    background: hsl(var(--ink));
+    color: hsl(var(--warm));
+  }
+  .btn-lux-ink:hover {
+    background: hsl(var(--ink-mid));
+    transform: translateY(-1px);
+  }
+  .btn-lux-outline {
+    background: transparent;
+    color: hsl(var(--ink));
+    border: 1px solid hsl(var(--ink) / 0.28);
+    padding: 14px 38px;
+  }
+  .btn-lux-outline:hover {
+    background: hsl(var(--ink));
+    color: hsl(var(--warm));
+  }
+  .btn-ghost {
+    font-family: var(--font-sans);
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: hsl(var(--gold));
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: gap 0.3s;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+  .btn-ghost:hover {
+    gap: 16px;
+  }
+}
+
+/* Fade-in / scroll-reveal animation */
+.fi {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(4px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fi.v {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.fi:nth-child(2) { transition-delay: 0.08s; }
+.fi:nth-child(3) { transition-delay: 0.16s; }
+.fi:nth-child(4) { transition-delay: 0.24s; }
+.fi:nth-child(5) { transition-delay: 0.32s; }
+.fi:nth-child(6) { transition-delay: 0.40s; }
+
+/* Slide-in from left */
+.fi-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  filter: blur(4px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fi-left.v {
+  opacity: 1;
+  transform: translateX(0);
+  filter: blur(0);
+}
+
+/* Slide-in from right */
+.fi-right {
+  opacity: 0;
+  transform: translateX(24px);
+  filter: blur(4px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fi-right.v {
+  opacity: 1;
+  transform: translateX(0);
+  filter: blur(0);
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Scroll bar animation */
+@keyframes scrollPulse {
+  0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: scaleY(1); transform-origin: top; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
