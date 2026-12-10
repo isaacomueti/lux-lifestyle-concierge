@@ -2,6 +2,10 @@
 
 A luxury concierge website for a UK and Nigeria lifestyle-management brand (bespoke interiors, private travel and lifestyle services). The client can edit every page from a private admin panel, with no developer needed. This build was designed and developed by [Isaac Omueti](https://isaacomueti.com) and never went live, so it is published here as a portfolio piece. Contact details in the code are placeholders.
 
+![Desktop](docs/screenshot-desktop.png)
+
+<img src="docs/screenshot-mobile.png" alt="Mobile" width="280">
+
 ## Features
 - Editorial, image-led pages: Home, About, Collections, collection detail and Contact
 - Full-screen hero slideshow, reveal-on-scroll images, a marquee, typewriter headlines and a testimonial carousel
